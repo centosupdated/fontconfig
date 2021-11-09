@@ -5,7 +5,7 @@
 Summary:	Font configuration and customization library
 Name:		fontconfig
 Version:	2.13.1
-Release:	3%{?dist}
+Release:	4%{?dist}
 # src/ftglue.[ch] is in Public Domain
 # src/fccache.c contains Public Domain code
 # fc-case/CaseFolding.txt is in the UCD
@@ -21,6 +21,7 @@ Patch1:		%{name}-required-freetype-version.patch
 Patch2:		%{name}-stop-cleanup-uuid.patch
 Patch3:		%{name}-use-rachana.patch
 Patch4:		%{name}-test-delay.patch
+Patch5:		%{name}-fix-fcvalidate.patch
 
 BuildRequires:	expat-devel
 BuildRequires:	freetype-devel >= %{freetype_version}
@@ -165,6 +166,10 @@ HOME=/root /usr/bin/fc-cache -s
 %doc fontconfig-devel.txt fontconfig-devel
 
 %changelog
+* Mon Aug 16 2021 Akira TAGOH <tagoh@redhat.com> - 2.13.1-4
+- Return the error code when fc-validate detects missing glyphs.
+  Resolves: rhbz#1972037
+
 * Fri Nov 30 2018 Akira TAGOH <tagoh@redhat.com> - 2.13.1-3
 - Stop cleaning up .uuid file even when a directory is empty.
   resolves: rhbz#1653171
