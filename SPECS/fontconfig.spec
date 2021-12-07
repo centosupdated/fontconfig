@@ -4,8 +4,8 @@
 
 Summary:	Font configuration and customization library
 Name:		fontconfig
-Version:	2.13.93
-Release:	8%{?dist}
+Version:	2.13.94
+Release:	2%{?dist}
 # src/ftglue.[ch] is in Public Domain
 # src/fccache.c contains Public Domain code
 # fc-case/CaseFolding.txt is in the UCD
@@ -20,7 +20,8 @@ Source2:	fc-cache
 Patch0:		%{name}-sleep-less.patch
 Patch4:		%{name}-drop-lang-from-pkgkit-format.patch
 Patch5:		%{name}-disable-network-required-test.patch
-Patch6:		%{name}-hotfix.patch
+Patch6:		%{name}-score-fix.patch
+Patch7:		%{name}-lcdfilter.patch
 
 BuildRequires:	libxml2-devel
 BuildRequires:	freetype-devel >= %{freetype_version}
@@ -188,12 +189,15 @@ fi
 %doc fontconfig-devel.txt fontconfig-devel
 
 %changelog
-* Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 2.13.93-8
-- Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
-  Related: rhbz#1991688
+* Tue Jul 20 2021 Akira TAGOH <tagoh@redhat.com> - 2.13.94-2
+- Fix the score calculation on matching for multiple values.
+- Enable 11-lcdfilter-default.conf.
+  Resolves: rhbz#1965684
+- Rebase to the latest release.
+  Resolves: rhbz#2023161
 
-* Thu Apr 15 2021 Mohan Boddu <mboddu@redhat.com> - 2.13.93-7
-- Rebuilt for RHEL 9 BETA on Apr 15th 2021. Related: rhbz#1947937
+* Thu Jun 29 2021 Akira TAGOH <tagoh@redhat.com> - 2.13.94-1
+- New upstream release.
 
 * Thu Mar 25 2021 Akira TAGOH <tagoh@redhat.com> - 2.13.93-6
 - Fix postun scriptlet to remove the entry from xml catalog.
