@@ -4,8 +4,8 @@
 
 Summary:	Font configuration and customization library
 Name:		fontconfig
-Version:	2.13.94
-Release:	2%{?dist}
+Version:	2.14.0
+Release:	1%{?dist}
 # src/ftglue.[ch] is in Public Domain
 # src/fccache.c contains Public Domain code
 # fc-case/CaseFolding.txt is in the UCD
@@ -20,8 +20,7 @@ Source2:	fc-cache
 Patch0:		%{name}-sleep-less.patch
 Patch4:		%{name}-drop-lang-from-pkgkit-format.patch
 Patch5:		%{name}-disable-network-required-test.patch
-Patch6:		%{name}-score-fix.patch
-Patch7:		%{name}-lcdfilter.patch
+Patch6:		%{name}-revert-noto-default.patch
 
 BuildRequires:	libxml2-devel
 BuildRequires:	freetype-devel >= %{freetype_version}
@@ -189,6 +188,27 @@ fi
 %doc fontconfig-devel.txt fontconfig-devel
 
 %changelog
+* Thu Mar 31 2022 Akira TAGOH <tagoh@redhat.com> - 2.14.0-1
+- New upstream release.
+- Rebase to 2.14 and revert Noto Default change happened in f36.
+  Resolves: rhbz#2075393
+
+* Fri Feb  4 2022 Akira TAGOH <tagoh@redhat.com> - 2.13.96-1
+- New upstream release.
+- Fix missing a file in the archive.
+  Resolves: rhbz#2050478
+
+* Tue Feb  1 2022 Akira TAGOH <tagoh@redhat.com> - 2.13.95-1
+- New upstream release.
+- Update deps to font(notosans)
+  https://fedoraproject.org/wiki/Changes/DefaultToNotoFonts
+
+* Thu Jan 20 2022 Fedora Release Engineering <releng@fedoraproject.org> - 2.13.94-4
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
+
+* Wed Jul 21 2021 Fedora Release Engineering <releng@fedoraproject.org> - 2.13.94-3
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
+
 * Tue Jul 20 2021 Akira TAGOH <tagoh@redhat.com> - 2.13.94-2
 - Fix the score calculation on matching for multiple values.
 - Enable 11-lcdfilter-default.conf.
@@ -196,7 +216,7 @@ fi
 - Rebase to the latest release.
   Resolves: rhbz#2023161
 
-* Thu Jun 29 2021 Akira TAGOH <tagoh@redhat.com> - 2.13.94-1
+* Tue Jun 29 2021 Akira TAGOH <tagoh@redhat.com> - 2.13.94-1
 - New upstream release.
 
 * Thu Mar 25 2021 Akira TAGOH <tagoh@redhat.com> - 2.13.93-6
