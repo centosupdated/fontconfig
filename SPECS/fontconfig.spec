@@ -5,7 +5,7 @@
 Summary:	Font configuration and customization library
 Name:		fontconfig
 Version:	2.14.0
-Release:	1%{?dist}
+Release:	2%{?dist}
 # src/ftglue.[ch] is in Public Domain
 # src/fccache.c contains Public Domain code
 # fc-case/CaseFolding.txt is in the UCD
@@ -21,6 +21,7 @@ Patch0:		%{name}-sleep-less.patch
 Patch4:		%{name}-drop-lang-from-pkgkit-format.patch
 Patch5:		%{name}-disable-network-required-test.patch
 Patch6:		%{name}-revert-noto-default.patch
+Patch7:		%{name}-fix-remapdir.patch
 
 BuildRequires:	libxml2-devel
 BuildRequires:	freetype-devel >= %{freetype_version}
@@ -188,6 +189,10 @@ fi
 %doc fontconfig-devel.txt fontconfig-devel
 
 %changelog
+* Fri Dec  2 2022 Akira TAGOH <tagoh@redhat.com> - 2.14.0-2
+- Fix the wrong behavior on remap-dir in config.
+  Resolves: rhbz#2150227
+
 * Thu Mar 31 2022 Akira TAGOH <tagoh@redhat.com> - 2.14.0-1
 - New upstream release.
 - Rebase to 2.14 and revert Noto Default change happened in f36.
